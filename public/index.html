@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Genius — Auth & RBAC Security Console</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236366F1' d='M12 2L2 22h20L12 2zm0 3.99L18.66 19H5.34L12 5.99z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo-section">
+        <div class="logo-icon">AI</div>
+        <span class="logo-text">AI-Genius <span style="font-weight: 300; font-size: 0.9rem; opacity: 0.7;">Security Console</span></span>
+      </div>
+      <div class="status-badge-container">
+        <div class="status-dot"></div>
+        <span style="color: var(--text-secondary);">Secure Core:</span>
+        <span style="color: white; font-weight: 600;">Active</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT PANEL: Auth & User Profile -->
+    <section class="auth-panel">
+      <!-- Demo Accounts Quick-Login -->
+      <div class="card" id="quick-login-card">
+        <div class="card-title">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+          Quick Login Presets
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          Click any pre-seeded user account to instantly authenticate and test RBAC permissions:
+        </p>
+        <div class="user-selector">
+          <button class="demo-account-btn" onclick="selectDemoAccount('free@ai-genius.com', 'FreePass123!')">
+            <div class="account-info">
+              <span style="font-weight: 600; font-size: 0.9rem;">Free User</span>
+              <span class="account-role">free@ai-genius.com</span>
+            </div>
+            <span class="role-badge free">Free_User</span>
+          </button>
+          
+          <button class="demo-account-btn" onclick="selectDemoAccount('premium@ai-genius.com', 'PremiumPass123!')">
+            <div class="account-info">
+              <span style="font-weight: 600; font-size: 0.9rem;">Premium User</span>
+              <span class="account-role">premium@ai-genius.com</span>
+            </div>
+            <span class="role-badge premium">Premium_User</span>
+          </button>
+          
+          <button class="demo-account-btn" onclick="selectDemoAccount('admin@ai-genius.com', 'AdminPass123!')">
+            <div class="account-info">
+              <span style="font-weight: 600; font-size: 0.9rem;">Admin Manager</span>
+              <span class="account-role">admin@ai-genius.com</span>
+            </div>
+            <span class="role-badge admin">Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Credentials Form -->
+      <div class="card" id="credentials-card">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12.01 12a4.25 4.25 0 10-8.5 0 4.25 4.25 0 008.5 0zm0 0v8.25m6.75-16.5H5.25a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 005.25 21h13.5a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25z"/></svg>
+          Manual Login
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email-input">Email Address</label>
+            <input type="email" id="email-input" class="form-control" placeholder="name@domain.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password-input">Password</label>
+            <input type="password" id="password-input" class="form-control" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;" id="login-submit-btn">
+            Login Securely
+          </button>
+        </form>
+      </div>
+
+      <!-- Logged-in Profile Panel (Hidden by default) -->
+      <div class="card" id="profile-card" style="display: none;">
+        <div class="card-title" style="color: var(--success);">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+          Active Session
+        </div>
+        <div class="profile-card">
+          <div class="profile-field">
+            <span>Identity</span>
+            <span id="profile-email" style="font-weight: 500;">-</span>
+          </div>
+          <div class="profile-field">
+            <span>Access Level</span>
+            <span id="profile-role" class="role-badge">-</span>
+          </div>
+          <div class="profile-field">
+            <span>Database ID</span>
+            <span id="profile-id" style="font-family: monospace; font-size: 0.8rem; color: var(--text-secondary);">-</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <button class="btn btn-secondary" onclick="logoutUser()" style="flex: 1;">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Token Inspection, AI Playground, Logs console -->
+    <section class="dashboard-workspace">
+      
+      <div class="grid-cols-2">
+        <!-- Token Inspector -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+            Token Inspector
+          </div>
+          <div class="token-inspector">
+            <div class="token-container">
+              <div class="token-label">
+                <span>Access Token (Bearer)</span>
+                <span class="token-expiry-label" id="access-expiry-badge">Inactive</span>
+              </div>
+              <div class="token-value" id="access-token-box">None - User not logged in.</div>
+            </div>
+
+            <div class="token-container">
+              <div class="token-label">
+                <span>Refresh Token (Secure Cookie)</span>
+                <span class="token-expiry-label" id="refresh-expiry-badge" style="color: #a78bfa;">HttpOnly</span>
+              </div>
+              <div class="token-value refresh" id="refresh-token-box">Stored in secure cookie. Details inaccessible to Javascript (for protection against XSS).</div>
+            </div>
+
+            <!-- Dev Token Manipulation panel -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem;">
+              <button class="btn btn-secondary btn-danger" onclick="simulateTokenExpiry()" style="font-size: 0.75rem; padding: 0.5rem 0.75rem; flex: 1;" title="Replaces the in-memory access token with an expired dummy to test the silent refresh process.">
+                Simulate Expired Access Token
+              </button>
+              <button class="btn btn-secondary" onclick="manualTokenRefresh()" style="font-size: 0.75rem; padding: 0.5rem 0.75rem; flex: 1;">
+                Force Manual Refresh
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Endpoint Playground -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21L7.188 15.904L2 15L7.188 14.096L9 9L9.813 14.096L15 15L9.813 15.904zM19.071 9.071L18 12L16.929 9.071L14 8L16.929 6.929L18 4L19.071 6.929L22 8L19.071 9.071zM10.879 4.879L10 6L9.121 4.879L8 4L9.121 3.121L10 2L10.879 3.121L12 4L10.879 4.879z"/></svg>
+            AI Endpoint Playground
+          </div>
+          <div class="endpoint-tester">
+            <!-- Free Model Endpoint -->
+            <div class="endpoint-card">
+              <div class="endpoint-header">
+                <span class="endpoint-url">/api/ai/free-model</span>
+                <span class="http-method get">GET</span>
+              </div>
+              <div class="endpoint-desc">
+                Queries the basic text model. Accessible by all logged-in users.
+              </div>
+              <div class="endpoint-header" style="margin-top: 0.25rem;">
+                <div class="endpoint-access-rules">
+                  <span class="role-badge free">Free</span>
+                  <span class="role-badge premium">Premium</span>
+                  <span class="role-badge admin">Admin</span>
+                </div>
+                <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="callFreeModel()">
+                  Test GET
+                </button>
+              </div>
+            </div>
+
+            <!-- Premium Model Endpoint -->
+            <div class="endpoint-card">
+              <div class="endpoint-header">
+                <span class="endpoint-url">/api/ai/premium-model</span>
+                <span class="http-method post">POST</span>
+              </div>
+              <div class="form-group" style="margin: 0;">
+                <input type="text" id="premium-prompt" class="form-control" placeholder="Enter custom AI prompt..." style="font-size: 0.75rem; padding: 0.4rem 0.6rem;">
+              </div>
+              <div class="endpoint-desc">
+                Generates premium text + image responses. Accessible by Premium and Admin tiers.
+              </div>
+              <div class="endpoint-header" style="margin-top: 0.25rem;">
+                <div class="endpoint-access-rules">
+                  <span class="role-badge premium">Premium</span>
+                  <span class="role-badge admin">Admin</span>
+                </div>
+                <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="callPremiumModel()">
+                  Test POST
+                </button>
+              </div>
+            </div>
+
+            <!-- Purge Cache Endpoint -->
+            <div class="endpoint-card">
+              <div class="endpoint-header">
+                <span class="endpoint-url">/api/ai/purge-cache</span>
+                <span class="http-method delete">DELETE</span>
+              </div>
+              <div class="endpoint-desc">
+                Purges global CDN weights. Restricted solely to the Admin role.
+              </div>
+              <div class="endpoint-header" style="margin-top: 0.25rem;">
+                <div class="endpoint-access-rules">
+                  <span class="role-badge admin">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.8rem; border-color: rgba(239, 68, 68, 0.4);" onclick="callPurgeCache()">
+                  Test DELETE
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Console Log Monitor -->
+      <div class="card console-log-card">
+        <div class="card-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+          Security & HTTP request Monitor
+          <div class="console-header-actions">
+            <button class="btn btn-secondary" onclick="clearConsole()" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; font-weight: 500;">
+              Clear Console
+            </button>
+          </div>
+        </div>
+        <div class="console-terminal" id="terminal-console">
+          <div class="log-entry">
+            <div class="log-meta">
+              <span class="log-time">[System Setup]</span>
+            </div>
+            <div class="log-body info">Welcome to the AI-Genius security panel. Select a quick login preset on the left or login manually to inspect security requests in real time.</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>AI-Genius Platform Core Security Module • Department of Creative Technologies • Air University</p>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
